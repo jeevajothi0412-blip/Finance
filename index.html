@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanceOS Pro Enterprise</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</head>
+<body>
+
+    <div id="landingPage" class="landing-container">
+        <div class="geometric-pattern"></div>
+        <header class="landing-header">
+            <div class="logo">
+                <div class="logo-accent-box"></div>
+                <h2>Finance<span>OS</span></h2>
+            </div>
+        </header>
+        <section class="hero-content">
+            <span class="system-status-pill"><i class="fa-solid fa-sparkles"></i> AI Advanced Mapping Engine Enabled</span>
+            <h1>The Automated Workspace for <br><span>Strategic Financial Data</span></h1>
+            <p>Upload multi-megabyte business metrics, automate your KPI balance matching arrays instantly, and download structured reporting matrices without client-side lag.</p>
+            <div class="cta-wrapper">
+                <button class="launch-btn-primary" onclick="activateDashboardWorkspace()">
+                    Launch Dashboard <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <div id="workspaceApp" class="workspace-wrapper hidden">
+        <aside class="workspace-sidebar">
+            <div class="logo">
+                <div class="logo-accent-box"></div>
+                <h2>Finance<span>OS</span></h2>
+            </div>
+            <nav class="navigation-links">
+                <a class="nav-item active"><i class="fa-solid fa-chart-pie"></i> Core Dashboard</a>
+                <a class="nav-item"><i class="fa-solid fa-brain"></i> AI Financial Insights</a>
+                <a class="nav-item"><i class="fa-solid fa-chart-line"></i> Trend Monitoring</a>
+                <a class="nav-item"><i class="fa-solid fa-file-invoice-dollar"></i> Audit Ledgers</a>
+            </nav>
+            <div class="sidebar-action-footer">
+                <button class="exit-workspace-btn" onclick="deactivateDashboardWorkspace()">
+                    <i class="fa-solid fa-arrow-left-to-line"></i> Back to Landing
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-workspace-pane">
+            <header class="workspace-action-bar">
+                <div class="title-meta-block">
+                    <h1>AI Enterprise Dashboard</h1>
+                    <p>Automated transactional matching arrays with live row-stream windows</p>
+                </div>
+                <div class="global-button-cluster">
+                    <label for="fileInput" class="upload-action-trigger">
+                        <i class="fa-solid fa-arrow-up-from-line"></i> Upload Source File
+                    </label>
+                    <input type="file" id="fileInput" accept=".xlsx,.xls,.csv">
+                    
+                    <button id="downloadExcelBtn" class="export-report-btn" onclick="downloadExcelDashboard()">
+                        <i class="fa-solid fa-file-export"></i> Download Excel Report
+                    </button>
+                    
+                    <button id="downloadDashboardBtn" class="export-report-btn" onclick="downloadDashboardImage()">
+                        <i class="fa-solid fa-image"></i> Download Dashboard
+                    </button>
+                </div>
+            </header>
+
+            <section class="kpi-card-matrix">
+                <div class="metric-card variant-revenue">
+                    <div class="metric-meta"><span>Total Revenue</span><i class="fa-solid fa-wallet"></i></div>
+                    <h2 id="totalRevenue">0</h2>
+                </div>
+                <div class="metric-card variant-expense">
+                    <div class="metric-meta"><span>Total Expense</span><i class="fa-solid fa-credit-card"></i></div>
+                    <h2 id="totalExpense">0</h2>
+                </div>
+                <div class="metric-card variant-paid">
+                    <div class="metric-meta"><span>Paid Amount</span><i class="fa-solid fa-badge-check"></i></div>
+                    <h2 id="paidAmount">0</h2>
+                </div>
+                <div class="metric-card variant-pending">
+                    <div class="metric-meta"><span>Pending Balance</span><i class="fa-solid fa-hourglass-half"></i></div>
+                    <h2 id="pendingAmount">0</h2>
+                </div>
+            </section>
+
+            <section class="chart-canvas-layout">
+                <div class="chart-wrapper-card">
+                    <h3>Asset Distribution Mix</h3>
+                    <div class="responsive-canvas-box"><canvas id="pieChart"></canvas></div>
+                </div>
+                <div class="chart-wrapper-card">
+                    <h3>Volumetric Allocation Analysis</h3>
+                    <div class="responsive-canvas-box"><canvas id="barChart"></canvas></div>
+                </div>
+                <div class="chart-wrapper-card spanning-grid-row">
+                    <h3>Macro Trend Timeline Stream</h3>
+                    <div class="responsive-canvas-box"><canvas id="lineChart"></canvas></div>
+                </div>
+            </section>
+
+            <section class="dataset-preview-panel">
+                <div class="panel-header-subflex">
+                    <div class="heading-context">
+                        <h3>Dataset Stream Grid View</h3>
+                        <p>Showing optimized real-time chunk sequences</p>
+                    </div>
+                    <span id="rowCountBadge" class="stream-counter-pill">0 Records Tracked</span>
+                </div>
+                <div class="viewport-scroller-table" id="tableScrollViewport">
+                    <table id="dataTable">
+                        <thead><tr id="tableHeaderContainerRow"></tr></thead>
+                        <tbody id="tableBodyDataContainer"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    <<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+</body>
+</html>
